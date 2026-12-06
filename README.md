@@ -1,6 +1,8 @@
 # Rozmieszczenie stacji rowerów i hulajnóg na Miasteczku Studenckim AGH
 
-Projekt na przedmiot **Algorytmy inteligentne inspirowane naturą** (AGH, semestr zimowy 2026/2027, zespół 6 osób).
+Projekt na przedmiot **Algorytmy inteligentne inspirowane naturą** (AGH, semestr zimowy 2026/2027).
+
+**Autorzy:** Jan Banasik, Patrick Bajorski, Karol Bystrek, Gabriel Filipowicz, Patryk Chamera, Mateusz Bielówka
 
 Szukamy miejsc na `p` stacji rowerów lub punktów postoju hulajnóg tak, aby średnie dojście piesze od budynków do najbliższej stacji było jak najkrótsze. Odległości liczymy po rzeczywistej sieci pieszej z OpenStreetMap, od wejść do budynków. Problem rozwiązujemy dwiema metodami inspirowanymi naturą, **sztuczną kolonią pszczół (ABC)** i **algorytmem genetycznym (GA)**, a wyniki porównujemy z metodami odniesienia i z dowiedzionym optimum.
 
@@ -61,6 +63,8 @@ Aplikacja jest pod adresem **http://127.0.0.1:8001**. Pozwala:
 - uruchomić serię 10–30 ziaren i porównać rozrzut wyników metod,
 - zapamiętać układ i porównać go z kolejnym, a wynik wyeksportować do JSON.
 
+Odtwarzanie pokazuje zapis rzeczywistych popraw po zakończeniu obliczeń, a nie transmisję roju na żywo. Dokumentacja API jest pod `/docs` (jej zasoby wymagają internetu). Przy pracy nad interfejsem można dodatkowo uruchomić `npm --prefix frontend run dev`: Vite działa na porcie 5173 i przekazuje `/api` do portu 8001.
+
 ### Mapa 3D
 
 Przełącznik **2D | 3D** nad mapą zmienia widok. Domyślnie wyświetla się mapa płaska. Mapa 3D (MapLibre GL JS, bez zewnętrznych kafelków) pokazuje wynik w przestrzeni:
@@ -74,15 +78,13 @@ Wysokości służą tylko do wizualizacji. Odległości w modelu nadal są liczo
 
 ![Mapa 3D: budynki pokolorowane według dojścia do najbliższej stacji](reports/Mapa3D.png)
 
-Odtwarzanie pokazuje zapis rzeczywistych popraw po zakończeniu obliczeń, a nie transmisję roju na żywo. Dokumentacja API jest pod `/docs` (jej zasoby wymagają internetu). Przy pracy nad interfejsem można dodatkowo uruchomić `npm --prefix frontend run dev`: Vite działa na porcie 5173 i przekazuje `/api` do portu 8001.
-
 ## Badania
 
 ```sh
 uv run agh-stations study --output outputs/study
 ```
 
-Komenda działa offline i odtwarza wszystkie tabele i wykresy raportu: strojenie ABC i GA, porównanie metod z testami statystycznymi, większą liczbę stacji, krzywą stacji, rekomendację, pory dnia, próg dostępności, wagi, listy punktów i bramy. Wyniki użyte w raporcie są w [reports/results](reports/results), a protokół opisuje [raport](docs/REPORT.md).
+Komenda działa offline i odtwarza tabele i wykresy raportu poza dwiema analizami opisanymi niżej: strojenie ABC i GA, porównanie metod z testami statystycznymi, większą liczbę stacji, krzywą stacji, rekomendację, pory dnia, próg dostępności, wagi, listy punktów i bramy. Wyniki użyte w raporcie są w [reports/results](reports/results), a protokół opisuje [raport](docs/REPORT.md).
 
 Dwie analizy wymagają wyciągu OSM (np. `malopolskie-latest.osm.pbf` z Geofabrik, poza repozytorium): `scripts/verify_routes.py` sprawdza, że trasy nie przechodzą przez budynki, a `scripts/candidate_spacing.py` bada gęstość kandydatów. Z tego samego wyciągu można odtworzyć dane:
 
@@ -106,7 +108,6 @@ Aplikację można przełączyć na inny zestaw zmienną `AGH_DATASET`, np. `AGH_
 |---|---|
 | [Raport](docs/REPORT.md) | pełny opis problemu, danych, metod, wyników, rekomendacji, wniosków i literatury |
 | [Dane](data/README.md) | zestawy danych i ich licencja |
-| [Praca z repozytorium](CONTRIBUTING.md) | gałęzie, pull requesty i CI |
 
 ## Struktura repozytorium
 
@@ -135,4 +136,4 @@ CI na GitHubie uruchamia lint, 148 testów, build interfejsu i skrócone badania
 
 ## Licencja danych
 
-Geometria i sieć: **© OpenStreetMap contributors**, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), [informacja OSM](https://www.openstreetmap.org/copyright). Licencja kodu nie została jeszcze ustalona.
+Geometria i sieć: **© OpenStreetMap contributors**, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), [informacja OSM](https://www.openstreetmap.org/copyright).
