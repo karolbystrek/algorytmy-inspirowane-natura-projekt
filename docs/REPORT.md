@@ -2,6 +2,8 @@
 
 Raport z projektu · Algorytmy inteligentne inspirowane naturą · semestr zimowy 2026/2027
 
+**Autorzy:** Jan Banasik, Patrick Bajorski, Karol Bystrek, Gabriel Filipowicz, Patryk Chamera, Mateusz Bielówka
+
 ## 1. Streszczenie
 
 Projekt wybiera `p` lokalizacji stacji rowerów lub punktów postoju hulajnóg na Miasteczku Studenckim AGH i w przyległej części kampusu, tak aby średnie ważone dojście piesze do najbliższej stacji było jak najkrótsze. Stosujemy dwie metody inspirowane naturą: dyskretną adaptację sztucznej kolonii pszczół (ABC) i algorytm genetyczny (GA) w dwóch wersjach, bez restartu i z restartem populacji. Porównujemy je z losowaniem, metodą zachłanną z zamianami, lokalnym przeszukiwaniem z restartami i dokładnym optimum z programowania całkowitoliczbowego.
